@@ -1,0 +1,134 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=1.0, user-scalable=no, viewport-fit=cover">
+  <meta name="theme-color" content="#ede9fe">
+  <meta name="mobile-web-app-capable" content="yes">
+  <title>flip flap frame</title>
+  <link rel="manifest" href="manifest.json">
+  <link rel="icon" type="image/svg+xml" href="icon.svg">
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Plus+Jakarta+Sans:wght@400;500;600;700&display=swap" rel="stylesheet">
+  <link rel="stylesheet" href="style.css">
+</head>
+<body>
+  <!-- Subtelne pastelowe tlo -->
+  <div class="ambient" aria-hidden="true">
+    <div class="blob blob-1"></div>
+    <div class="blob blob-2"></div>
+    <div class="blob blob-3"></div>
+  </div>
+
+  <main class="app">
+    <!-- Gorny pasek -->
+    <header class="topbar">
+      <button id="titleTrigger" class="brand" type="button" aria-label="flip flap frame">
+        flip flap frame
+      </button>
+      <button id="connectBtn" class="pill-connect" type="button">
+        <span class="dot"></span>
+        <span id="connectText">Connect</span>
+      </button>
+    </header>
+
+    <!-- Karta z wizualizacja klapki -->
+    <section class="stage">
+      <div class="flap-card">
+        <div class="flap-display" id="flapDisplay">
+          <div class="flap-half flap-top"><span id="flapTopNum">01</span></div>
+          <div class="flap-seam"></div>
+          <div class="flap-half flap-bottom"><span id="flapBottomNum">01</span></div>
+          <div class="flap-hinge left"></div>
+          <div class="flap-hinge right"></div>
+        </div>
+
+        <div class="flap-meta">
+          <p id="photoCaption" class="photo-caption"></p>
+          <div class="status-line">
+            <span id="photoCounter">01 / 10</span>
+            <span class="sep">&middot;</span>
+            <span id="timerStatus">Disconnected</span>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- Sekcja sterowania -->
+    <section class="controls">
+      <button id="flipBtn" class="btn-primary" type="button">
+        <span class="btn-label" id="flipBtnLabel">FLIP</span>
+      </button>
+
+      <div class="sub-actions">
+        <button id="photosBtn" class="btn-glass" type="button">
+          <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><rect x="3" y="3" width="7" height="7" rx="1.5"/><rect x="14" y="3" width="7" height="7" rx="1.5"/><rect x="3" y="14" width="7" height="7" rx="1.5"/><rect x="14" y="14" width="7" height="7" rx="1.5"/></svg>
+          <span>Photos</span>
+        </button>
+
+        <button id="demoBtn" class="btn-glass" type="button">
+          <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><polygon points="6 4 20 12 6 20 6 4"/></svg>
+          <span id="demoBtnLabel">Demo</span>
+        </button>
+      </div>
+
+      <!-- Czestotliwosc automatycznych zmian -->
+      <div class="interval-box">
+        <div class="interval-header">
+          <span>Interval</span>
+        </div>
+        <div class="interval-pills" id="intervalPills">
+          <button type="button" class="int-pill" data-sec="0">Off</button>
+          <button type="button" class="int-pill" data-sec="15">15s</button>
+          <button type="button" class="int-pill active" data-sec="60">1m</button>
+          <button type="button" class="int-pill" data-sec="300">5m</button>
+          <button type="button" class="int-pill" data-sec="900">15m</button>
+          <button type="button" class="int-pill" data-sec="3600">1h</button>
+        </div>
+      </div>
+    </section>
+  </main>
+
+  <!-- Tlo przy wysuwanych panelach -->
+  <div id="backdrop" class="backdrop" aria-hidden="true"></div>
+
+  <!-- Wysuwany panel wyboru zdjec (1-10 + edycja nazw) -->
+  <aside id="photosSheet" class="sheet" aria-hidden="true">
+    <div class="sheet-handle"></div>
+    <div class="sheet-head">
+      <h2>Photos</h2>
+      <div class="sheet-head-actions">
+        <button id="editNamesBtn" class="btn-chip" type="button">Edit</button>
+        <button class="btn-close" data-close type="button" aria-label="Close">&times;</button>
+      </div>
+    </div>
+    <div id="photoGrid" class="photo-grid"></div>
+  </aside>
+
+  <!-- Ukryty panel kalibracji PROG -->
+  <aside id="progSheet" class="sheet" aria-hidden="true">
+    <div class="sheet-handle"></div>
+    <div class="sheet-head">
+      <h2>PROG</h2>
+      <button class="btn-close" data-close type="button" aria-label="Close">&times;</button>
+    </div>
+    <p class="prog-hint">Nudge shaft to align flap. Tap Save to set as #01.</p>
+    <div class="jog-grid">
+      <button type="button" class="jog-btn" data-deg="-5">-5&deg;</button>
+      <button type="button" class="jog-btn" data-deg="-1">-1&deg;</button>
+      <button type="button" class="jog-btn" data-deg="-0.5">-0.5&deg;</button>
+      <button type="button" class="jog-btn" data-deg="0.5">+0.5&deg;</button>
+      <button type="button" class="jog-btn" data-deg="1">+1&deg;</button>
+      <button type="button" class="jog-btn" data-deg="5">+5&deg;</button>
+    </div>
+    <button id="saveProgBtn" class="btn-primary btn-save" type="button">Save</button>
+  </aside>
+
+  <!-- Dyskretne powiadomienie -->
+  <div id="toast" class="toast" role="status" aria-live="polite"></div>
+
+  <script src="ble.js"></script>
+  <script src="app.js"></script>
+</body>
+</html>
