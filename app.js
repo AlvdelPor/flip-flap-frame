@@ -203,9 +203,9 @@
     vibrate(10);
     if (state.editMode) {
       const current = state.names[photoNum - 1] || '';
-      const next = prompt(`Name for photo #${pad(photoNum)}:`, current);
+      const next = prompt(`Name for #${pad(photoNum)} (max 16 chars):`, current);
       if (next !== null) {
-        state.names[photoNum - 1] = next.trim().slice(0, 22);
+        state.names[photoNum - 1] = next.trim().slice(0, 16);
         saveNames();
         renderUI();
         renderPhotoGrid();
